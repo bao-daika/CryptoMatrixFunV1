@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Crypto Matrix FUN</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="wrapper">
+    <div id="header-panel">
+      <h1>Crypto Matrix FUN</h1>
+      <div id="scoreboard">
+        <div id="btcScoreContainer">
+          <span class="coinLabel">BTC:</span>
+          <span id="btcScore">0</span>
+          <button id="helperBtn" aria-label="Helper">HELP</button>
+        </div>
+        <div id="xrpRow">
+          <span class="coinLabel">XRP:</span>
+          <span id="xrpScore">0</span>
+          <button id="xxxBtn" aria-label="XXX Event">XXX</button>
+        </div>
+        <div id="solRow">
+          <span class="coinLabel">SOL:</span>
+          <span id="solScore">0</span>
+        </div>
+        <div id="ethRow">
+          <span class="coinLabel">ETH:</span>
+          <span id="ethScore">0</span>
+        </div>
+        <div id="dogeRow">
+          <span class="coinLabel">DOGE:</span>
+          <span id="dogeScore">0</span>
+          <button id="dogeBtn" aria-label="Gâu Gâu">GÂU GÂU</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="main-container">
+      <div id="left-panel">
+        <img id="bearGif" src="images/bear_dance.gif" alt="Bear" />
+        <div id="instructions">
+          <h2>Instructions :</h2>
+          <p>BTC = 2100 , Satoshi Nakamoto will appear (WIN)</p>
+          <p>Rotate = A / Space</p>
+          <p>Pause = P</p>
+          <p>Helper = H (cannot use when PeterGold appears)</p>
+          <p>Gâu Gâu = G (cannot use when PeterGold appears)</p>
+          <p>XXX = X </p>
+        </div>
+      </div>
+
+      <div id="canvas-wrapper">
+        <canvas id="gameCanvas" width="240" height="480"></canvas>
+        <div id="helpMessage">MIKE SLAYER saved you!</div>
+        <img id="michaelGif" src="images/michael_saylor.gif" alt="Michael Saylor" />
+        
+        <button id="startBtn">Start Game</button>
+
+        <!-- Overlays/GIFs -->
+        <img id="peterGoldGif" src="images/peter_gold.gif" alt="Peter Gold" />
+        <img id="dogeGif" src="images/doge_run.gif" alt="Doge" />
+        <img id="satoshiGif" src="images/satoshi.gif" alt="Satoshi" />
+        <img id="dogeCute" src="images/doge_cute.gif" alt="Doge Cute" />
+        <img id="inverseCramerGif" src="images/inverse_cramer.gif" alt="Inverse Cramer" />
+
+        <div id="gameOverOverlay">
+          <div>
+            <p>Game Over</p>
+            <button id="restartBtn">Restart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="music/background.mp3" loop></audio>
+  <script src="game.js"></script>
+</body>
+</html>

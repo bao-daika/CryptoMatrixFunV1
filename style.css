@@ -1,0 +1,274 @@
+/* ----------------- BASE ----------------- */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  font-family: 'Courier New', monospace;
+  color: white;
+  flex-direction: column;
+}
+
+#wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+#header-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+#header-panel h1 {
+  margin: 0 0 10px 0;
+  font-size: 32px;
+  color: #FFD700;
+}
+
+#scoreboard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 18px;
+}
+
+#btcScoreContainer, #dogeRow, #xrpRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+}
+
+.coinLabel {
+  font-weight: bold;
+}
+
+/* Buttons */
+#helperBtn, #dogeBtn, #xxxBtn {
+  padding: 5px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+}
+
+#helperBtn {
+  background: #FFD700;
+  color: black;
+  margin-left: 65px;
+}
+
+#dogeBtn {
+  background: #A0522D;
+  color: white;
+  margin-left: 55px;
+}
+
+#xxxBtn {
+  background: #32CD32;
+  color: black;
+  margin-left: 65px;
+}
+
+/* Flash chữ coin */
+.flash-green {
+  animation: flashGreen 0.5s alternate infinite;
+}
+
+@keyframes flashGreen {
+  from { color: #32CD32; }
+  to { color: #FFFFFF; }
+}
+
+/* Main container */
+#main-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+#left-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+#bearGif {
+  width: 400px;
+  height: auto;
+  margin: 0;
+}
+
+#instructions {
+  margin-top: 20px;
+  font-size: 14px;
+  text-align: left;
+  color: white;
+}
+
+#instructions h2 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  color: white;
+}
+
+#instructions p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* Canvas */
+#canvas-wrapper {
+  position: relative;
+  width: 240px;
+  height: 480px;
+}
+
+canvas {
+  width: 240px;
+  height: 480px;
+  background: #111;
+  border: 2px solid white;
+  display: block;
+}
+
+#startBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Overlays GIFs */
+#dogeGif, #peterGoldGif {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: auto;
+  display: none;
+  z-index: 30;
+}
+
+#dogeCute {
+  position: absolute;
+  bottom: 50px;
+  right: -140px;
+  width: 120px;
+  height: auto;
+  display: none;
+  z-index: 15;
+}
+
+#satoshiGif {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 360px;
+  height: auto;
+  display: none;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* Michael Saylor GIF và Help Message */
+#michaelGif {
+  position: absolute;
+  bottom: 300px;        /* phía trên chữ */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 210px;
+  height: auto;
+  display: none;
+  z-index: 101;
+}
+
+#helpMessage {
+  position: absolute;
+  bottom: 150px;        /* cách đáy canvas */
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFD700;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  display: none;
+  z-index: 102;        /* luôn trên GIF */
+  pointer-events: none;
+}
+
+/* Game Over Overlay */
+#gameOverOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.5);
+  z-index: 20;
+  display: none;
+}
+
+#gameOverOverlay button {
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Pause overlay handled in JS */
+
+/* Mobile controls */
+#mobileControls {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  gap: 10px;
+  z-index: 50;
+}
+
+#mobileControls button {
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  cursor: pointer;
+}
+
+@media screen and (max-width:768px){
+  #mobileControls { display: flex; }
+}
+
+
+/* Inverse Cramer GIF - nằm giống Doge Cute nhưng phía trên một chút */
+#inverseCramerGif {
+  position: absolute;
+  bottom: 300px;     /* cao hơn Doge Cute (Doge Cute bottom:50px) */
+  right: -140px;     /* cùng lệch phải với Doge Cute */
+  width: 120px;
+  height: auto;
+  display: none;
+  z-index: 15;       /* tương tự Doge Cute */
+}
